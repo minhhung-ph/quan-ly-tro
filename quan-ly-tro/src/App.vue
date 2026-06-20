@@ -28,13 +28,13 @@ const updateLastActiveTime = () => {
   localStorage.setItem(STORAGE_KEY, Date.now().toString());
 };
 
-// Hàm này đi tuần tra liên tục xem đã quá giờ chưa
+//Kiểm tra quá giờ
 const checkInactivity = () => {
   const lastActive = parseInt(localStorage.getItem(STORAGE_KEY));
   
   if (lastActive) {
     const currentTime = Date.now();
-    // Nếu hiện tại - lần cuối cử động > 30 phút -> Đuổi!
+    // Nếu hiện tại - lần cuối cử động > 30 phút -> thoát
     if (currentTime - lastActive >= INACTIVITY_TIME) {
       handleLogout();
     }
